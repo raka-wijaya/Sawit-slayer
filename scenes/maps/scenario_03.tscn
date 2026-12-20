@@ -1,0 +1,79 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenario_03.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/tile_collision_setup.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_bara.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/boss_ganoderma.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/scenario_gate.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="7"]
+[ext_resource type="Texture2D" path="res://assets/environment/sprite_sawit_layu.png" id="8"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 40.0
+
+[node name="Scenario03" type="Node2D"]
+script = ExtResource("1")
+
+[node name="MapTile" type="TileMapLayer" parent="."]
+script = ExtResource("2")
+
+[node name="ToxicGoo" type="Node2D" parent="."]
+
+[node name="Goo1" type="Polygon2D" parent="ToxicGoo"]
+position = Vector2(960, 520)
+color = Color(0.54, 0.24, 0.66, 0.55)
+polygon = PackedVector2Array(-80, -24, 20, -48, 96, -10, 64, 38, -44, 42)
+
+[node name="Goo2" type="Polygon2D" parent="ToxicGoo"]
+position = Vector2(1420, 560)
+color = Color(0.54, 0.24, 0.66, 0.55)
+polygon = PackedVector2Array(-70, -20, 40, -42, 86, 12, 30, 48, -60, 26)
+
+[node name="Goo3" type="Polygon2D" parent="ToxicGoo"]
+position = Vector2(1152, 1260)
+color = Color(0.54, 0.24, 0.66, 0.55)
+polygon = PackedVector2Array(-96, -24, 30, -44, 90, 6, 44, 44, -74, 32)
+
+[node name="SawitAgung" type="StaticBody2D" parent="."]
+position = Vector2(1152, 320)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Sprite2D" type="Sprite2D" parent="SawitAgung"]
+scale = Vector2(1.75, 1.75)
+texture = ExtResource("8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SawitAgung"]
+position = Vector2(0, 52)
+shape = SubResource("1")
+
+[node name="LblAgung" type="Label" parent="SawitAgung"]
+offset_left = -120.0
+offset_top = -156.0
+offset_right = 120.0
+offset_bottom = -128.0
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.1, 0.05, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_size_override("font_size", 16)
+text = "POHON SAWIT AGUNG"
+horizontal_alignment = 1
+
+[node name="LordGanoderma" parent="." instance=ExtResource("4")]
+position = Vector2(1344, 896)
+
+[node name="GateEast" parent="." instance=ExtResource("5")]
+position = Vector2(2112, 896)
+target_scenario = 4
+gate_title = "EAST -> PANEN RAYA!"
+locked_message = "Kalahkan Lord Ganoderma dulu!"
+
+[node name="PlayerBara" parent="." instance=ExtResource("3")]
+position = Vector2(448, 896)
+
+[node name="HUD" parent="." instance=ExtResource("6")]
+player_path = NodePath("../PlayerBara")
+boss_path = NodePath("../LordGanoderma")
+
+[node name="PauseMenu" parent="." instance=ExtResource("7")]

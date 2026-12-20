@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/environment/sprite_sawit_layu.png" id="2"]
+
+[sub_resource type="CircleShape2D" id="1"]
+radius = 76.0
+
+[sub_resource type="CircleShape2D" id="2"]
+radius = 24.0
+
+[node name="SawitCluster" type="Area2D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource("1")
+kind = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="TrunkCollision" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrunkCollision"]
+position = Vector2(0, 34)
+shape = SubResource("2")

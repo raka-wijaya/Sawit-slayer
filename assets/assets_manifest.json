@@ -1,0 +1,894 @@
+{
+  "project": "Sawit Slayer: Misi 1 Triliun",
+  "genre": "2D Top-Down Action RPG (Pixel Art)",
+  "engine": "Godot Engine",
+  "engine_notes": "Kompatibel Godot Engine 4.x. Ekstrak ke res://assets/ dan set Default Texture Filter = Nearest agar pixel art tetap tajam.",
+  "recommended_extract_path": "res://assets/",
+  "texture_filter": "Nearest",
+  "tile_size_px": 128,
+  "hud_bar_progress_offset": [
+    9,
+    9
+  ],
+  "core_palette": {
+    "C_DARK": "#163020",
+    "C_GREEN": "#2D6A4F",
+    "C_GOLD": "#D4A017",
+    "leaf_bright": "#52B788",
+    "gold_bright": "#F4D35E",
+    "slime_blue": "#2E94D4",
+    "toxic_purple": "#8A3EA8",
+    "danger_red": "#C4302B"
+  },
+  "zones": [
+    "Zona Pembibitan",
+    "Perkebunan Tengah",
+    "Pusat Kebun (Boss Arena)",
+    "Panen Raya"
+  ],
+  "target_ending_rp": 1000000000000,
+  "godot_resources": [
+    {
+      "path": "characters/bara_frames.tres",
+      "res_path": "res://assets/characters/bara_frames.tres",
+      "type": "SpriteFrames",
+      "animations": [
+        "idle",
+        "walk",
+        "attack"
+      ]
+    },
+    {
+      "path": "enemies/boss_frames.tres",
+      "res_path": "res://assets/enemies/boss_frames.tres",
+      "type": "SpriteFrames",
+      "animations": [
+        "phase1",
+        "phase2"
+      ]
+    }
+  ],
+  "total_png_assets": 54,
+  "assets": [
+    {
+      "path": "characters/sprite_bara.png",
+      "filename": "sprite_bara.png",
+      "category": "character",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": true,
+      "meta": {
+        "role": "protagonist",
+        "state": "idle",
+        "hp": 100,
+        "attack": 20
+      },
+      "res_path": "res://assets/characters/sprite_bara.png",
+      "godot_node": "AnimatedSprite2D / CharacterBody2D"
+    },
+    {
+      "path": "characters/sprite_bara_walk1.png",
+      "filename": "sprite_bara_walk1.png",
+      "category": "character",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": true,
+      "meta": {
+        "role": "protagonist",
+        "state": "walk_1"
+      },
+      "res_path": "res://assets/characters/sprite_bara_walk1.png",
+      "godot_node": "AnimatedSprite2D / CharacterBody2D"
+    },
+    {
+      "path": "characters/sprite_bara_walk2.png",
+      "filename": "sprite_bara_walk2.png",
+      "category": "character",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": true,
+      "meta": {
+        "role": "protagonist",
+        "state": "walk_2"
+      },
+      "res_path": "res://assets/characters/sprite_bara_walk2.png",
+      "godot_node": "AnimatedSprite2D / CharacterBody2D"
+    },
+    {
+      "path": "characters/sprite_bara_attack.png",
+      "filename": "sprite_bara_attack.png",
+      "category": "character",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": true,
+      "meta": {
+        "role": "protagonist",
+        "state": "attack_egrek"
+      },
+      "res_path": "res://assets/characters/sprite_bara_attack.png",
+      "godot_node": "AnimatedSprite2D / CharacterBody2D"
+    },
+    {
+      "path": "characters/sprite_presiden.png",
+      "filename": "sprite_presiden.png",
+      "category": "npc",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": true,
+      "meta": {
+        "role": "quest_giver",
+        "name": "Sang Presiden",
+        "goal_rp": 1000000000000
+      },
+      "res_path": "res://assets/characters/sprite_presiden.png",
+      "godot_node": "Sprite2D / Area2D"
+    },
+    {
+      "path": "enemies/sprite_slime.png",
+      "filename": "sprite_slime.png",
+      "category": "enemy",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Kuman Slime Biru",
+        "hp": 40,
+        "dmg": 10,
+        "zone": "Zona Pembibitan"
+      },
+      "res_path": "res://assets/enemies/sprite_slime.png",
+      "godot_node": "Sprite2D / CharacterBody2D"
+    },
+    {
+      "path": "enemies/sprite_jamur.png",
+      "filename": "sprite_jamur.png",
+      "category": "enemy",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Jamur Ganoderma",
+        "hp": 70,
+        "dmg_per_sec": 5,
+        "zone": "Perkebunan Tengah"
+      },
+      "res_path": "res://assets/enemies/sprite_jamur.png",
+      "godot_node": "Sprite2D / CharacterBody2D"
+    },
+    {
+      "path": "enemies/sprite_kumbang.png",
+      "filename": "sprite_kumbang.png",
+      "category": "enemy",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Kumbang Tanduk Mutan",
+        "hp": 90,
+        "dmg": 20,
+        "zone": "Perkebunan Tengah"
+      },
+      "res_path": "res://assets/enemies/sprite_kumbang.png",
+      "godot_node": "Sprite2D / CharacterBody2D"
+    },
+    {
+      "path": "enemies/sprite_boss.png",
+      "filename": "sprite_boss.png",
+      "category": "boss",
+      "pixel_grid": "48x48",
+      "width_px": 192,
+      "height_px": 192,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Lord Ganoderma (Raja Super-Kuman)",
+        "phase": 1,
+        "hp": 600,
+        "dmg_min": 25,
+        "dmg_max": 30,
+        "zone": "Pusat Kebun"
+      },
+      "res_path": "res://assets/enemies/sprite_boss.png",
+      "godot_node": "AnimatedSprite2D / CharacterBody2D"
+    },
+    {
+      "path": "enemies/sprite_boss_phase2.png",
+      "filename": "sprite_boss_phase2.png",
+      "category": "boss",
+      "pixel_grid": "48x48",
+      "width_px": 192,
+      "height_px": 192,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Lord Ganoderma (Enraged Phase 2)",
+        "phase": 2,
+        "hp_trigger_pct": 50,
+        "dmg_min": 25,
+        "dmg_max": 30,
+        "zone": "Pusat Kebun"
+      },
+      "res_path": "res://assets/enemies/sprite_boss_phase2.png",
+      "godot_node": "AnimatedSprite2D / CharacterBody2D"
+    },
+    {
+      "path": "environment/sprite_sawit_sehat.png",
+      "filename": "sprite_sawit_sehat.png",
+      "category": "prop",
+      "pixel_grid": "32x36",
+      "width_px": 128,
+      "height_px": 144,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Pohon Sawit Sehat",
+        "state": "healthy"
+      },
+      "res_path": "res://assets/environment/sprite_sawit_sehat.png",
+      "godot_node": "Sprite2D / StaticBody2D"
+    },
+    {
+      "path": "environment/sprite_sawit_layu.png",
+      "filename": "sprite_sawit_layu.png",
+      "category": "prop",
+      "pixel_grid": "32x36",
+      "width_px": 128,
+      "height_px": 144,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Pohon Sawit Layu",
+        "state": "infected"
+      },
+      "res_path": "res://assets/environment/sprite_sawit_layu.png",
+      "godot_node": "Sprite2D / StaticBody2D"
+    },
+    {
+      "path": "environment/sprite_sawit_emas.png",
+      "filename": "sprite_sawit_emas.png",
+      "category": "prop",
+      "pixel_grid": "32x36",
+      "width_px": 128,
+      "height_px": 144,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Pohon Sawit Emas",
+        "state": "golden_harvest"
+      },
+      "res_path": "res://assets/environment/sprite_sawit_emas.png",
+      "godot_node": "Sprite2D / StaticBody2D"
+    },
+    {
+      "path": "environment/sprite_chest.png",
+      "filename": "sprite_chest.png",
+      "category": "prop",
+      "pixel_grid": "24x24",
+      "width_px": 96,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Peti Harta",
+        "state": "closed"
+      },
+      "res_path": "res://assets/environment/sprite_chest.png",
+      "godot_node": "Sprite2D / StaticBody2D"
+    },
+    {
+      "path": "environment/sprite_chest_open.png",
+      "filename": "sprite_chest_open.png",
+      "category": "prop",
+      "pixel_grid": "24x24",
+      "width_px": 96,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Peti Harta Terbuka",
+        "state": "open"
+      },
+      "res_path": "res://assets/environment/sprite_chest_open.png",
+      "godot_node": "Sprite2D / StaticBody2D"
+    },
+    {
+      "path": "environment/sprite_tugu.png",
+      "filename": "sprite_tugu.png",
+      "category": "prop",
+      "pixel_grid": "24x24",
+      "width_px": 96,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Tugu Checkpoint",
+        "state": "inactive"
+      },
+      "res_path": "res://assets/environment/sprite_tugu.png",
+      "godot_node": "Sprite2D / StaticBody2D"
+    },
+    {
+      "path": "environment/sprite_tugu_aktif.png",
+      "filename": "sprite_tugu_aktif.png",
+      "category": "prop",
+      "pixel_grid": "24x24",
+      "width_px": 96,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Tugu Checkpoint Aktif",
+        "state": "active"
+      },
+      "res_path": "res://assets/environment/sprite_tugu_aktif.png",
+      "godot_node": "Sprite2D / StaticBody2D"
+    },
+    {
+      "path": "environment/sprite_semak.png",
+      "filename": "sprite_semak.png",
+      "category": "prop",
+      "pixel_grid": "24x24",
+      "width_px": 96,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Semak Perkebunan",
+        "collidable": true
+      },
+      "res_path": "res://assets/environment/sprite_semak.png",
+      "godot_node": "Sprite2D / StaticBody2D"
+    },
+    {
+      "path": "environment/sprite_batu.png",
+      "filename": "sprite_batu.png",
+      "category": "prop",
+      "pixel_grid": "24x24",
+      "width_px": 96,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Batu Berlumut",
+        "collidable": true
+      },
+      "res_path": "res://assets/environment/sprite_batu.png",
+      "godot_node": "Sprite2D / StaticBody2D"
+    },
+    {
+      "path": "items_weapons/item_egrek.png",
+      "filename": "item_egrek.png",
+      "category": "weapon",
+      "pixel_grid": "20x20",
+      "width_px": 80,
+      "height_px": 80,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Egrek Biasa",
+        "tier": 1
+      },
+      "res_path": "res://assets/items_weapons/item_egrek.png",
+      "godot_node": "Sprite2D / TextureRect"
+    },
+    {
+      "path": "items_weapons/item_disinfektan.png",
+      "filename": "item_disinfektan.png",
+      "category": "consumable",
+      "pixel_grid": "20x20",
+      "width_px": 80,
+      "height_px": 80,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Cairan Disinfektan"
+      },
+      "res_path": "res://assets/items_weapons/item_disinfektan.png",
+      "godot_node": "Sprite2D / TextureRect"
+    },
+    {
+      "path": "items_weapons/item_pupuk.png",
+      "filename": "item_pupuk.png",
+      "category": "consumable",
+      "pixel_grid": "20x20",
+      "width_px": 80,
+      "height_px": 80,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Pupuk Pemulih"
+      },
+      "res_path": "res://assets/items_weapons/item_pupuk.png",
+      "godot_node": "Sprite2D / TextureRect"
+    },
+    {
+      "path": "items_weapons/item_bio_laser.png",
+      "filename": "item_bio_laser.png",
+      "category": "weapon",
+      "pixel_grid": "20x20",
+      "width_px": 80,
+      "height_px": 80,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Bio-Laser",
+        "tier": 3
+      },
+      "res_path": "res://assets/items_weapons/item_bio_laser.png",
+      "godot_node": "Sprite2D / TextureRect"
+    },
+    {
+      "path": "items_weapons/item_sawit_emas.png",
+      "filename": "item_sawit_emas.png",
+      "category": "collectible",
+      "pixel_grid": "20x20",
+      "width_px": 80,
+      "height_px": 80,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Buah Sawit Emas"
+      },
+      "res_path": "res://assets/items_weapons/item_sawit_emas.png",
+      "godot_node": "Sprite2D / Area2D"
+    },
+    {
+      "path": "items_weapons/item_koin.png",
+      "filename": "item_koin.png",
+      "category": "currency",
+      "pixel_grid": "20x20",
+      "width_px": 80,
+      "height_px": 80,
+      "transparent_bg": true,
+      "meta": {
+        "name": "Koin Panen"
+      },
+      "res_path": "res://assets/items_weapons/item_koin.png",
+      "godot_node": "Sprite2D / Area2D"
+    },
+    {
+      "path": "items_weapons/fx_slash.png",
+      "filename": "fx_slash.png",
+      "category": "fx",
+      "pixel_grid": "20x20",
+      "width_px": 80,
+      "height_px": 80,
+      "transparent_bg": true,
+      "meta": {
+        "effect": "egrek_slash"
+      },
+      "res_path": "res://assets/items_weapons/fx_slash.png",
+      "godot_node": "Sprite2D / GPUParticles2D"
+    },
+    {
+      "path": "items_weapons/fx_spray.png",
+      "filename": "fx_spray.png",
+      "category": "fx",
+      "pixel_grid": "20x20",
+      "width_px": 80,
+      "height_px": 80,
+      "transparent_bg": true,
+      "meta": {
+        "effect": "disinfectant_mist"
+      },
+      "res_path": "res://assets/items_weapons/fx_spray.png",
+      "godot_node": "Sprite2D / GPUParticles2D"
+    },
+    {
+      "path": "items_weapons/fx_laser.png",
+      "filename": "fx_laser.png",
+      "category": "fx",
+      "pixel_grid": "20x20",
+      "width_px": 80,
+      "height_px": 80,
+      "transparent_bg": true,
+      "meta": {
+        "effect": "bio_laser_beam"
+      },
+      "res_path": "res://assets/items_weapons/fx_laser.png",
+      "godot_node": "Sprite2D / GPUParticles2D"
+    },
+    {
+      "path": "items_weapons/fx_spore.png",
+      "filename": "fx_spore.png",
+      "category": "fx",
+      "pixel_grid": "20x20",
+      "width_px": 80,
+      "height_px": 80,
+      "transparent_bg": true,
+      "meta": {
+        "effect": "ganoderma_spore"
+      },
+      "res_path": "res://assets/items_weapons/fx_spore.png",
+      "godot_node": "Sprite2D / GPUParticles2D"
+    },
+    {
+      "path": "tiles/tile_rumput.png",
+      "filename": "tile_rumput.png",
+      "category": "tile",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": false,
+      "meta": {
+        "zone": "Zona Pembibitan / Panen Raya",
+        "seamless": true
+      },
+      "res_path": "res://assets/tiles/tile_rumput.png",
+      "godot_node": "TileMapLayer / TileSet (TileSetAtlasSource)"
+    },
+    {
+      "path": "tiles/tile_rumput_bunga.png",
+      "filename": "tile_rumput_bunga.png",
+      "category": "tile",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": false,
+      "meta": {
+        "zone": "Zona Pembibitan",
+        "seamless": true
+      },
+      "res_path": "res://assets/tiles/tile_rumput_bunga.png",
+      "godot_node": "TileMapLayer / TileSet (TileSetAtlasSource)"
+    },
+    {
+      "path": "tiles/tile_tanah.png",
+      "filename": "tile_tanah.png",
+      "category": "tile",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": false,
+      "meta": {
+        "zone": "Perkebunan Tengah",
+        "seamless": true
+      },
+      "res_path": "res://assets/tiles/tile_tanah.png",
+      "godot_node": "TileMapLayer / TileSet (TileSetAtlasSource)"
+    },
+    {
+      "path": "tiles/tile_jalan.png",
+      "filename": "tile_jalan.png",
+      "category": "tile",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": false,
+      "meta": {
+        "zone": "All Zones",
+        "seamless": true
+      },
+      "res_path": "res://assets/tiles/tile_jalan.png",
+      "godot_node": "TileMapLayer / TileSet (TileSetAtlasSource)"
+    },
+    {
+      "path": "tiles/tile_tanah_busuk.png",
+      "filename": "tile_tanah_busuk.png",
+      "category": "tile",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": false,
+      "meta": {
+        "zone": "Perkebunan Tengah (Infected)",
+        "seamless": true
+      },
+      "res_path": "res://assets/tiles/tile_tanah_busuk.png",
+      "godot_node": "TileMapLayer / TileSet (TileSetAtlasSource)"
+    },
+    {
+      "path": "tiles/tile_arena_bos.png",
+      "filename": "tile_arena_bos.png",
+      "category": "tile",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": false,
+      "meta": {
+        "zone": "Pusat Kebun (Boss Arena)",
+        "seamless": true
+      },
+      "res_path": "res://assets/tiles/tile_arena_bos.png",
+      "godot_node": "TileMapLayer / TileSet (TileSetAtlasSource)"
+    },
+    {
+      "path": "tiles/tile_air.png",
+      "filename": "tile_air.png",
+      "category": "tile",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": false,
+      "meta": {
+        "zone": "Irrigation Canal",
+        "seamless": true,
+        "collidable": true
+      },
+      "res_path": "res://assets/tiles/tile_air.png",
+      "godot_node": "TileMapLayer / TileSet (TileSetAtlasSource)"
+    },
+    {
+      "path": "tiles/tile_pagar.png",
+      "filename": "tile_pagar.png",
+      "category": "tile",
+      "pixel_grid": "32x32",
+      "width_px": 128,
+      "height_px": 128,
+      "transparent_bg": true,
+      "meta": {
+        "zone": "Boundary",
+        "collidable": true
+      },
+      "res_path": "res://assets/tiles/tile_pagar.png",
+      "godot_node": "TileMapLayer / TileSet (TileSetAtlasSource)"
+    },
+    {
+      "path": "ui/ui_heart.png",
+      "filename": "ui_heart.png",
+      "category": "ui",
+      "pixel_grid": "16x16",
+      "width_px": 64,
+      "height_px": 64,
+      "transparent_bg": true,
+      "meta": {
+        "element": "hp_heart_full"
+      },
+      "res_path": "res://assets/ui/ui_heart.png",
+      "godot_node": "TextureRect"
+    },
+    {
+      "path": "ui/ui_heart_empty.png",
+      "filename": "ui_heart_empty.png",
+      "category": "ui",
+      "pixel_grid": "16x16",
+      "width_px": 64,
+      "height_px": 64,
+      "transparent_bg": true,
+      "meta": {
+        "element": "hp_heart_empty"
+      },
+      "res_path": "res://assets/ui/ui_heart_empty.png",
+      "godot_node": "TextureRect"
+    },
+    {
+      "path": "ui/ui_coin.png",
+      "filename": "ui_coin.png",
+      "category": "ui",
+      "pixel_grid": "20x20",
+      "width_px": 80,
+      "height_px": 80,
+      "transparent_bg": true,
+      "meta": {
+        "element": "currency_icon"
+      },
+      "res_path": "res://assets/ui/ui_coin.png",
+      "godot_node": "TextureRect"
+    },
+    {
+      "path": "ui/ui_slot.png",
+      "filename": "ui_slot.png",
+      "category": "ui",
+      "pixel_grid": "32x32",
+      "width_px": 96,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "element": "inventory_slot"
+      },
+      "res_path": "res://assets/ui/ui_slot.png",
+      "godot_node": "TextureRect"
+    },
+    {
+      "path": "ui/ui_slot_active.png",
+      "filename": "ui_slot_active.png",
+      "category": "ui",
+      "pixel_grid": "32x32",
+      "width_px": 96,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "element": "inventory_slot_active"
+      },
+      "res_path": "res://assets/ui/ui_slot_active.png",
+      "godot_node": "TextureRect"
+    },
+    {
+      "path": "ui/ui_bar_frame.png",
+      "filename": "ui_bar_frame.png",
+      "category": "ui",
+      "pixel_grid": "84x12",
+      "width_px": 252,
+      "height_px": 36,
+      "transparent_bg": true,
+      "meta": {
+        "element": "bar_frame"
+      },
+      "res_path": "res://assets/ui/ui_bar_frame.png",
+      "godot_node": "TextureProgressBar"
+    },
+    {
+      "path": "ui/ui_bar_hp_fill.png",
+      "filename": "ui_bar_hp_fill.png",
+      "category": "ui",
+      "pixel_grid": "78x6",
+      "width_px": 234,
+      "height_px": 18,
+      "transparent_bg": true,
+      "meta": {
+        "element": "bar_fill_hp"
+      },
+      "res_path": "res://assets/ui/ui_bar_hp_fill.png",
+      "godot_node": "TextureProgressBar"
+    },
+    {
+      "path": "ui/ui_bar_boss_fill.png",
+      "filename": "ui_bar_boss_fill.png",
+      "category": "ui",
+      "pixel_grid": "78x6",
+      "width_px": 234,
+      "height_px": 18,
+      "transparent_bg": true,
+      "meta": {
+        "element": "bar_fill_boss"
+      },
+      "res_path": "res://assets/ui/ui_bar_boss_fill.png",
+      "godot_node": "TextureProgressBar"
+    },
+    {
+      "path": "ui/ui_bar_xp_fill.png",
+      "filename": "ui_bar_xp_fill.png",
+      "category": "ui",
+      "pixel_grid": "78x6",
+      "width_px": 234,
+      "height_px": 18,
+      "transparent_bg": true,
+      "meta": {
+        "element": "bar_fill_xp_target"
+      },
+      "res_path": "res://assets/ui/ui_bar_xp_fill.png",
+      "godot_node": "TextureProgressBar"
+    },
+    {
+      "path": "ui/ui_panel_dialog.png",
+      "filename": "ui_panel_dialog.png",
+      "category": "ui",
+      "pixel_grid": "96x32",
+      "width_px": 288,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "element": "dialog_box"
+      },
+      "res_path": "res://assets/ui/ui_panel_dialog.png",
+      "godot_node": "NinePatchRect"
+    },
+    {
+      "path": "ui/ui_badge_target.png",
+      "filename": "ui_badge_target.png",
+      "category": "ui",
+      "pixel_grid": "40x16",
+      "width_px": 120,
+      "height_px": 48,
+      "transparent_bg": true,
+      "meta": {
+        "element": "target_1t_badge"
+      },
+      "res_path": "res://assets/ui/ui_badge_target.png",
+      "godot_node": "TextureRect"
+    },
+    {
+      "path": "ui/ui_btn_attack.png",
+      "filename": "ui_btn_attack.png",
+      "category": "ui",
+      "pixel_grid": "24x24",
+      "width_px": 96,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "element": "mobile_btn_attack"
+      },
+      "res_path": "res://assets/ui/ui_btn_attack.png",
+      "godot_node": "TouchScreenButton"
+    },
+    {
+      "path": "ui/ui_btn_item.png",
+      "filename": "ui_btn_item.png",
+      "category": "ui",
+      "pixel_grid": "24x24",
+      "width_px": 96,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "element": "mobile_btn_item"
+      },
+      "res_path": "res://assets/ui/ui_btn_item.png",
+      "godot_node": "TouchScreenButton"
+    },
+    {
+      "path": "ui/ui_btn_dpad.png",
+      "filename": "ui_btn_dpad.png",
+      "category": "ui",
+      "pixel_grid": "24x24",
+      "width_px": 96,
+      "height_px": 96,
+      "transparent_bg": true,
+      "meta": {
+        "element": "mobile_btn_dpad"
+      },
+      "res_path": "res://assets/ui/ui_btn_dpad.png",
+      "godot_node": "TouchScreenButton"
+    },
+    {
+      "path": "characters/sprite_bara_sheet.png",
+      "res_path": "res://assets/characters/sprite_bara_sheet.png",
+      "filename": "sprite_bara_sheet.png",
+      "category": "spritesheet",
+      "pixel_grid": "128x32",
+      "width_px": 512,
+      "height_px": 128,
+      "transparent_bg": true,
+      "godot_node": "Sprite2D (hframes=4)",
+      "meta": {
+        "role": "protagonist_sheet",
+        "hframes": 4,
+        "vframes": 1,
+        "frame_size_px": [
+          128,
+          128
+        ],
+        "frames": [
+          "idle",
+          "walk_1",
+          "walk_2",
+          "attack_egrek"
+        ]
+      }
+    },
+    {
+      "path": "enemies/sprite_boss_sheet.png",
+      "res_path": "res://assets/enemies/sprite_boss_sheet.png",
+      "filename": "sprite_boss_sheet.png",
+      "category": "spritesheet",
+      "pixel_grid": "96x48",
+      "width_px": 384,
+      "height_px": 192,
+      "transparent_bg": true,
+      "godot_node": "Sprite2D (hframes=2)",
+      "meta": {
+        "role": "boss_sheet",
+        "hframes": 2,
+        "vframes": 1,
+        "frame_size_px": [
+          192,
+          192
+        ],
+        "frames": [
+          "phase1",
+          "phase2"
+        ]
+      }
+    },
+    {
+      "path": "tiles/tileset_sawit.png",
+      "res_path": "res://assets/tiles/tileset_sawit.png",
+      "filename": "tileset_sawit.png",
+      "category": "tileset_atlas",
+      "pixel_grid": "256x32",
+      "width_px": 1024,
+      "height_px": 128,
+      "transparent_bg": true,
+      "godot_node": "TileMapLayer / TileSet (TileSetAtlasSource)",
+      "meta": {
+        "columns": 8,
+        "rows": 1,
+        "tile_size_px": [
+          128,
+          128
+        ],
+        "index_map": {
+          "0": "tile_rumput.png",
+          "1": "tile_rumput_bunga.png",
+          "2": "tile_tanah.png",
+          "3": "tile_jalan.png",
+          "4": "tile_tanah_busuk.png",
+          "5": "tile_arena_bos.png",
+          "6": "tile_air.png (collidable)",
+          "7": "tile_pagar.png (collidable)"
+        }
+      }
+    }
+  ]
+}

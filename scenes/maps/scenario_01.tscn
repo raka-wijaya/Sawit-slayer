@@ -1,0 +1,155 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/scenario_01.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/tile_collision_setup.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/player/player_bara.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/enemy_slime.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/checkpoint.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/chest.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/scenario_gate.tscn" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/rock_obstacle.tscn" id="8"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="9"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="10"]
+[ext_resource type="Texture2D" path="res://assets/environment/sprite_sawit_layu.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/environment/sprite_semak.png" id="12"]
+
+[node name="Scenario01" type="Node2D"]
+script = ExtResource("1")
+
+[node name="MapTile" type="TileMapLayer" parent="."]
+script = ExtResource("2")
+
+[node name="Seedlings" type="Node2D" parent="."]
+
+[node name="Bibit1" type="Sprite2D" parent="Seedlings"]
+position = Vector2(704, 448)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("11")
+
+[node name="Bibit2" type="Sprite2D" parent="Seedlings"]
+position = Vector2(1088, 448)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("11")
+
+[node name="Bibit3" type="Sprite2D" parent="Seedlings"]
+position = Vector2(1600, 448)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("11")
+
+[node name="Bibit4" type="Sprite2D" parent="Seedlings"]
+position = Vector2(960, 1216)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("11")
+
+[node name="Bibit5" type="Sprite2D" parent="Seedlings"]
+position = Vector2(1856, 1216)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("11")
+
+[node name="Bibit6" type="Sprite2D" parent="Seedlings"]
+position = Vector2(2368, 448)
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("11")
+
+[node name="Decorations" type="Node2D" parent="."]
+
+[node name="Semak1" type="Sprite2D" parent="Decorations"]
+position = Vector2(448, 320)
+texture = ExtResource("12")
+
+[node name="Semak2" type="Sprite2D" parent="Decorations"]
+position = Vector2(1472, 1088)
+texture = ExtResource("12")
+
+[node name="Semak3" type="Sprite2D" parent="Decorations"]
+position = Vector2(2240, 1088)
+texture = ExtResource("12")
+
+[node name="Rock1" parent="Decorations" instance=ExtResource("8")]
+position = Vector2(832, 704)
+
+[node name="Rock2" parent="Decorations" instance=ExtResource("8")]
+position = Vector2(1600, 960)
+
+[node name="SignEast" type="Node2D" parent="Decorations"]
+position = Vector2(2368, 704)
+
+[node name="Post" type="ColorRect" parent="Decorations/SignEast"]
+offset_left = -6.0
+offset_top = 0.0
+offset_right = 6.0
+offset_bottom = 44.0
+color = Color(0.42, 0.25, 0.12, 1)
+
+[node name="Board" type="ColorRect" parent="Decorations/SignEast"]
+offset_left = -46.0
+offset_top = -30.0
+offset_right = 46.0
+offset_bottom = 4.0
+color = Color(0.62, 0.38, 0.18, 1)
+
+[node name="Lbl" type="Label" parent="Decorations/SignEast"]
+offset_left = -46.0
+offset_top = -28.0
+offset_right = 46.0
+offset_bottom = 2.0
+theme_override_colors/font_color = Color(1, 0.95, 0.75, 1)
+theme_override_font_size_override("font_size", 16)
+text = "EAST ->"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Checkpoint" parent="." instance=ExtResource("5")]
+position = Vector2(576, 960)
+checkpoint_comment = "Ajudan Istana: 'Slime ini cuma pemanasan! Pakai Space buat tebas & Shift buat Dash!'"
+
+[node name="ChestS1" parent="." instance=ExtResource("6")]
+position = Vector2(1216, 1216)
+reward_item = "pupuk"
+kas_bonus_miliar = 50.0
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Slime1" parent="Enemies" instance=ExtResource("4")]
+position = Vector2(960, 704)
+
+[node name="Slime2" parent="Enemies" instance=ExtResource("4")]
+position = Vector2(1088, 960)
+
+[node name="Slime3" parent="Enemies" instance=ExtResource("4")]
+position = Vector2(1344, 576)
+
+[node name="Slime4" parent="Enemies" instance=ExtResource("4")]
+position = Vector2(1472, 960)
+
+[node name="Slime5" parent="Enemies" instance=ExtResource("4")]
+position = Vector2(1728, 704)
+
+[node name="Slime6" parent="Enemies" instance=ExtResource("4")]
+position = Vector2(1728, 1088)
+
+[node name="Slime7" parent="Enemies" instance=ExtResource("4")]
+position = Vector2(1984, 832)
+
+[node name="Slime8" parent="Enemies" instance=ExtResource("4")]
+position = Vector2(2112, 1088)
+
+[node name="Slime9" parent="Enemies" instance=ExtResource("4")]
+position = Vector2(2368, 704)
+
+[node name="Slime10" parent="Enemies" instance=ExtResource("4")]
+position = Vector2(2496, 960)
+
+[node name="GateEast" parent="." instance=ExtResource("7")]
+position = Vector2(2624, 832)
+target_scenario = 2
+gate_title = "EAST -> PERKEBUNAN TENGAH"
+locked_message = "Kalahkan 10 Slime & buka Peti S1 dulu!"
+
+[node name="PlayerBara" parent="." instance=ExtResource("3")]
+position = Vector2(320, 832)
+
+[node name="HUD" parent="." instance=ExtResource("9")]
+player_path = NodePath("../PlayerBara")
+
+[node name="PauseMenu" parent="." instance=ExtResource("10")]

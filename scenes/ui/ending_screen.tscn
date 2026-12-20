@@ -1,0 +1,173 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/ending_screen.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite_presiden.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/characters/sprite_bara.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/environment/sprite_sawit_emas.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/items_weapons/item_sawit_emas.png" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="1"]
+bg_color = Color(0.086, 0.188, 0.125, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.831, 0.627, 0.09, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 28.0
+content_margin_top = 24.0
+content_margin_right = 28.0
+content_margin_bottom = 24.0
+
+[node name="EndingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.14, 0.09, 1)
+
+[node name="CenterCard" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -380.0
+offset_top = -280.0
+offset_right = 380.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("1")
+
+[node name="VBox" type="VBoxContainer" parent="CenterCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="LblBadge" type="Label" parent="CenterCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.88, 0.25, 1)
+theme_override_font_size_override("font_size", 14)
+text = "TRUE ENDING"
+horizontal_alignment = 1
+
+[node name="LblTitle" type="Label" parent="CenterCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.9, 0.45, 1)
+theme_override_font_size_override("font_size", 28)
+text = "PATUNG EMAS SAWIT DIRESMIKAN!"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="VisualRow" type="HBoxContainer" parent="CenterCard/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 26
+
+[node name="PresidenSprite" type="TextureRect" parent="CenterCard/VBox/VisualRow"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="StatueVisual" type="VBoxContainer" parent="CenterCard/VBox/VisualRow"]
+layout_mode = 2
+alignment = 1
+
+[node name="Crown" type="TextureRect" parent="CenterCard/VBox/VisualRow/StatueVisual"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="GoldPalm" type="TextureRect" parent="CenterCard/VBox/VisualRow/StatueVisual"]
+modulate = Color(1, 0.9, 0.35, 1)
+custom_minimum_size = Vector2(104, 118)
+layout_mode = 2
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Pedestal" type="ColorRect" parent="CenterCard/VBox/VisualRow/StatueVisual"]
+custom_minimum_size = Vector2(96, 22)
+layout_mode = 2
+color = Color(0.831, 0.627, 0.09, 1)
+
+[node name="Lbl50m" type="Label" parent="CenterCard/VBox/VisualRow/StatueVisual/Pedestal"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.1, 0.14, 0.06, 1)
+theme_override_font_size_override("font_size", 11)
+text = "PATUNG 50M"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BaraSprite" type="TextureRect" parent="CenterCard/VBox/VisualRow"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+flip_h = true
+
+[node name="LblDialog" type="Label" parent="CenterCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.98, 0.94, 1)
+theme_override_font_size_override("font_size", 16)
+text = "Dialog..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="LblStats" type="Label" parent="CenterCard/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.96, 0.82, 1)
+theme_override_font_size_override("font_size", 15)
+text = "Statistik..."
+horizontal_alignment = 1
+
+[node name="BtnRow" type="HBoxContainer" parent="CenterCard/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 14
+
+[node name="BtnUlangiS4" type="Button" parent="CenterCard/VBox/BtnRow"]
+visible = false
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+text = "Ulangi Panen Raya"
+
+[node name="BtnMainLagi" type="Button" parent="CenterCard/VBox/BtnRow"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+text = "Main Lagi"
+
+[node name="BtnMenu" type="Button" parent="CenterCard/VBox/BtnRow"]
+custom_minimum_size = Vector2(170, 44)
+layout_mode = 2
+text = "Kembali ke Menu"
+
+[connection signal="pressed" from="CenterCard/VBox/BtnRow/BtnUlangiS4" to="." method="_on_btn_ulangi_s4_pressed"]
+[connection signal="pressed" from="CenterCard/VBox/BtnRow/BtnMainLagi" to="." method="_on_btn_main_lagi_pressed"]
+[connection signal="pressed" from="CenterCard/VBox/BtnRow/BtnMenu" to="." method="_on_btn_menu_pressed"]

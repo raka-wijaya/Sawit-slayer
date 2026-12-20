@@ -1,0 +1,147 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_menu.gd" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="1"]
+bg_color = Color(0.086, 0.188, 0.125, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.831, 0.627, 0.09, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 24.0
+content_margin_top = 24.0
+content_margin_right = 24.0
+content_margin_bottom = 24.0
+
+[node name="PauseMenu" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1")
+
+[node name="RootPanel" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="RootPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.06, 0.03, 0.68)
+
+[node name="CenterCard" type="PanelContainer" parent="RootPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -170.0
+offset_right = 200.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("1")
+
+[node name="MainBox" type="VBoxContainer" parent="RootPanel/CenterCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="LblTitle" type="Label" parent="RootPanel/CenterCard/MainBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.83, 0.37, 1)
+theme_override_font_size_override("font_size", 26)
+text = "PERMAINAN DIJEDA"
+horizontal_alignment = 1
+
+[node name="BtnLanjutkan" type="Button" parent="RootPanel/CenterCard/MainBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Lanjutkan"
+
+[node name="BtnUlangi" type="Button" parent="RootPanel/CenterCard/MainBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Ulangi Skenario"
+
+[node name="BtnPengaturan" type="Button" parent="RootPanel/CenterCard/MainBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Pengaturan"
+
+[node name="BtnMenu" type="Button" parent="RootPanel/CenterCard/MainBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Kembali ke Menu"
+
+[node name="SettingsBox" type="VBoxContainer" parent="RootPanel/CenterCard"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="LblTitle" type="Label" parent="RootPanel/CenterCard/SettingsBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.83, 0.37, 1)
+theme_override_font_size_override("font_size", 24)
+text = "PENGATURAN"
+horizontal_alignment = 1
+
+[node name="VolumeRow" type="HBoxContainer" parent="RootPanel/CenterCard/SettingsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Lbl" type="Label" parent="RootPanel/CenterCard/SettingsBox/VolumeRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+text = "Volume SFX"
+
+[node name="SfxSlider" type="HSlider" parent="RootPanel/CenterCard/SettingsBox/VolumeRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+value = 70.0
+
+[node name="LblVolVal" type="Label" parent="RootPanel/CenterCard/SettingsBox/VolumeRow"]
+custom_minimum_size = Vector2(48, 0)
+layout_mode = 2
+text = "70%"
+horizontal_alignment = 2
+
+[node name="TouchRow" type="HBoxContainer" parent="RootPanel/CenterCard/SettingsBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Lbl" type="Label" parent="RootPanel/CenterCard/SettingsBox/TouchRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Kontrol Sentuh"
+
+[node name="BtnTouchMode" type="Button" parent="RootPanel/CenterCard/SettingsBox/TouchRow"]
+custom_minimum_size = Vector2(140, 36)
+layout_mode = 2
+text = "Otomatis"
+
+[node name="BtnKembali" type="Button" parent="RootPanel/CenterCard/SettingsBox"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+text = "Kembali"
+
+[connection signal="pressed" from="RootPanel/CenterCard/MainBox/BtnLanjutkan" to="." method="_on_btn_lanjutkan_pressed"]
+[connection signal="pressed" from="RootPanel/CenterCard/MainBox/BtnUlangi" to="." method="_on_btn_ulangi_pressed"]
+[connection signal="pressed" from="RootPanel/CenterCard/MainBox/BtnPengaturan" to="." method="_on_btn_pengaturan_pressed"]
+[connection signal="pressed" from="RootPanel/CenterCard/MainBox/BtnMenu" to="." method="_on_btn_menu_pressed"]
+[connection signal="value_changed" from="RootPanel/CenterCard/SettingsBox/VolumeRow/SfxSlider" to="." method="_on_sfx_slider_changed"]
+[connection signal="pressed" from="RootPanel/CenterCard/SettingsBox/TouchRow/BtnTouchMode" to="." method="_on_btn_touch_mode_pressed"]
+[connection signal="pressed" from="RootPanel/CenterCard/SettingsBox/BtnKembali" to="." method="_on_btn_kembali_settings_pressed"]
